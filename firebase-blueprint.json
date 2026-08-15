@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "ParentSyllabusDocument": {
+      "title": "Parent Syllabus Completion",
+      "description": "Separate document in Firebase where parents track home study syllabus completion per student and grade.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Document ID format: {studentId}_{grade}"
+        },
+        "studentId": {
+          "type": "string"
+        },
+        "studentName": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "string"
+        },
+        "completedTopics": {
+          "type": "object",
+          "description": "Map of topic ID to parent completion record"
+        },
+        "updatedAt": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "studentId", "grade", "completedTopics"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student user entity in coaching institute.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "grade": { "type": "string" }
+      },
+      "required": ["id", "name", "grade"]
+    },
+    "NCERTGrade": {
+      "title": "NCERT Grade Curriculum",
+      "description": "Official teacher curriculum syllabus data per grade.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subjects": { "type": "object" }
+      },
+      "required": ["id", "subjects"]
+    }
+  },
+  "firestore": {
+    "/parentSyllabusCompletions/{docId}": {
+      "schema": { "$ref": "#/entities/ParentSyllabusDocument" },
+      "description": "Separate collection storing parent syllabus completion records."
+    },
+    "/curriculum/{gradeName}": {
+      "schema": { "$ref": "#/entities/NCERTGrade" },
+      "description": "Official teacher syllabus data."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Students list."
+    },
+    "/user_accounts/{userId}": {
+      "schema": { "type": "object" },
+      "description": "Registered user accounts."
+    },
+    "/pending_registrations/{registrationId}": {
+      "schema": { "type": "object" },
+      "description": "Pending user registrations awaiting OTP verification."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "type": "object" },
+      "description": "Teacher profile records."
+    },
+    "/parents/{parentId}": {
+      "schema": { "type": "object" },
+      "description": "Parent profile records."
+    },
+    "/admins/{adminId}": {
+      "schema": { "type": "object" },
+      "description": "Admin profile records."
+    }
+  }
+}

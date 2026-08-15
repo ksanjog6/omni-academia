@@ -1,0 +1,79 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // User Accounts Collection
+    match /user_accounts/{userId} {
+      allow read, write: if true;
+    }
+
+    // Pending Registrations Collection
+    match /pending_registrations/{registrationId} {
+      allow read, write: if true;
+    }
+
+    // Teachers Collection
+    match /teachers/{teacherId} {
+      allow read, write: if true;
+    }
+
+    // Parents Collection
+    match /parents/{parentId} {
+      allow read, write: if true;
+    }
+
+    // Admins Collection
+    match /admins/{adminId} {
+      allow read, write: if true;
+    }
+
+    // Parent Syllabus Completion Collection - separate collection for parent self-tracking
+    match /parentSyllabusCompletions/{docId} {
+      allow read, write: if true;
+    }
+
+    // Curriculum / Teacher Syllabus Collection (Official True Value)
+    match /curriculum/{gradeName} {
+      allow read, write: if true;
+    }
+
+    // Students Collection
+    match /students/{studentId} {
+      allow read, write: if true;
+    }
+
+    // Batches Collection
+    match /batches/{batchId} {
+      allow read, write: if true;
+    }
+
+    // Progress Notes Collection
+    match /progressNotes/{noteId} {
+      allow read, write: if true;
+    }
+
+    // Revision Materials Collection
+    match /revisionMaterials/{materialId} {
+      allow read, write: if true;
+    }
+
+    // Community Notices Collection
+    match /communityNotices/{noticeId} {
+      allow read, write: if true;
+    }
+
+    // Leave Requests Collection
+    match /leaveRequests/{requestId} {
+      allow read, write: if true;
+    }
+
+    // Transactions Collection
+    match /transactions/{transactionId} {
+      allow read, write: if true;
+    }
+
+    // Chat Messages Collection
+    match /chatMessages/{msgId} {
+      allow read, write: if true;
+    }
+  }
+}

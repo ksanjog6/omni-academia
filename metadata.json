@@ -1,0 +1,6 @@
+{
+  "name": "OmniAcademia Coaching Portal",
+  "description": "Multi-tenant coaching management platform for Classes 1-8 NCERT curriculum with AI revision worksheet generator, offline-first SQLite sync, exponential backoff resilience, and role-based parent/teacher/admin workspaces.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

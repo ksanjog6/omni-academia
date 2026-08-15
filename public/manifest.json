@@ -1,0 +1,23 @@
+{
+  "short_name": "OmniAcademia",
+  "name": "OmniAcademia — India's Coaching Portal",
+  "description": "India's smart coaching management portal. NCERT syllabus tracker, AI worksheets, fee management with UPI, and parent portal. Classes 1–8. Works offline on 2G/3G.",
+  "icons": [
+    {
+      "src": "https://img.icons8.com/color/192/000000/education.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "https://img.icons8.com/color/512/000000/education.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#4f46e5",
+  "theme_color": "#4f46e5",
+  "display": "standalone",
+  "orientation": "portrait",
+  "categories": ["education", "productivity"]
+}
